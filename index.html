@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>CHI Social</title>
+    <link rel="icon" href="https://chi2027.acm.org/wp-content/uploads/2026/04/cropped-favicon-512x512-2-32x32.png">
+    <script src="https://social.wiki/init.js"></script>
+    <style>
+      #wikify {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        --wikify-accent: #f4b32b;
+        --wikify-accent-hover: color-mix(in srgb, var(--wikify-accent) 80%, white);
+        --wikify-interactive-color: light-dark(#2067a4, var(--wikify-accent));
+      }
+      #wikify > header { border-bottom-color: var(--wikify-accent); }
+      #wikify .wikify-primary-action { color: #294270; }
+    </style>
+    <script type="module">
+      if (window.top !== window) {
+        const { wikify } = await import("https://social.wiki/wikify.js");
+        wikify({
+          siteName: "acm:sigchi:chi:2027",
+          admins: [
+            "did:plc:numtqzbw74lmrguyvpzq6uf5", // Theia Henderson
+            "did:plc:indzvhtehvlcmit34vhwzer7", // Ryan Yen
+          ],
+          editingGuidelines: [
+            "Please keep your changes scoped to one specific feature or fix at a time. Larger changes will not be endorsed unless discussed with the admins ahead of time.",
+            "Please check your changes with multiple screen sizes. We expect most people will be using the site on mobile.",
+            "This is not supposed to be an 'everything' app. Consider features that would enhance the experience of attending CHI and don't already exist in external tools.",
+          ],
+          showHeader(query) {
+            return !window.route.parseQuery(query).address;
+          },
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="wikify">Loading…</div>
+  </body>
+</html>
