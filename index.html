@@ -5,17 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>CHI Social</title>
-    <link rel="icon" href="https://chi2027.acm.org/wp-content/uploads/2026/04/cropped-favicon-512x512-2-32x32.png">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="./assets/icon-512.png">
+    <link id="chi-wordmark" rel="preload" as="image" type="image/svg+xml" href="./assets/wordmark.svg">
     <script src="https://social.wiki/init.js"></script>
     <style>
-      #wikify {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-        --wikify-accent: #f4b32b;
-        --wikify-accent-hover: color-mix(in srgb, var(--wikify-accent) 80%, white);
-        --wikify-interactive-color: light-dark(#2067a4, var(--wikify-accent));
+      :root {
+        color-scheme: light dark;
+        --chi-navy: #113260;
+        --chi-ivory: #fdf8f0;
+        --chi-gold: #f99d02;
+        --chi-coral: #f25655;
+        --wikify-surface: var(--chi-ivory);
+        --wikify-text: var(--chi-navy);
+        background: var(--wikify-surface);
+        color: var(--wikify-text);
       }
-      #wikify > header { border-bottom-color: var(--wikify-accent); }
-      #wikify .wikify-primary-action { color: #294270; }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --wikify-surface: var(--chi-navy);
+          --wikify-text: var(--chi-ivory);
+        }
+      }
+
+      #wikify {
+        font-family: system-ui, sans-serif;
+        --wikify-accent: var(--chi-gold);
+        --wikify-accent-hover: #ffb535;
+        --wikify-interactive-color: var(--wikify-text);
+        --wikify-border: var(--wikify-text);
+        --wikify-control-background: var(--wikify-surface);
+        --wikify-control-text: var(--wikify-text);
+        --wikify-dialog-background: var(--wikify-surface);
+      }
+
+      #wikify > header { border-bottom: 2px solid var(--chi-coral); }
+      #wikify > header h1 a { width: fit-content; max-width: 100%; }
+      #wikify > header h1 img { display: block; width: 10.2834rem; max-width: 100%; height: auto; }
+      #wikify .wikify-primary-action { color: var(--chi-navy); border-color: var(--wikify-text); }
     </style>
     <script type="module">
       if (window.top !== window) {
@@ -35,6 +64,26 @@
             return !window.route.parseQuery(query).address;
           },
         });
+
+        const mount = document.getElementById("wikify");
+        const url = document.getElementById("chi-wordmark").href;
+        const picture = document.createElement("picture");
+        const dark = document.createElement("source");
+        dark.media = "(prefers-color-scheme: dark)";
+        dark.srcset = url + "#dark";
+        const wordmark = new Image(165, 40);
+        wordmark.alt = "CHI Social";
+        picture.append(dark, wordmark);
+        wordmark.addEventListener("load", () => {
+          const updateTitle = () => {
+            const home = mount.querySelector(":scope > header h1 a");
+            if (home && picture.parentNode !== home) home.replaceChildren(picture);
+          };
+          updateTitle();
+          // Wikify recreates the header when returning to the home route.
+          new MutationObserver(updateTitle).observe(mount, { childList: true });
+        }, { once: true });
+        wordmark.src = url;
       }
     </script>
   </head>
